@@ -1,0 +1,877 @@
+/* 網頁整體背景 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at bottom,
+        #425b7a 0%,
+        #142337 45%,
+        #050d19 100%
+    );
+    color: white;
+    font-family: "Noto Serif TC", serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 主標題 */
+h1 {
+    font-size: 36px;
+    letter-spacing: 10px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+/* 副標題 */
+p {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #b9c9dd;
+    margin-bottom: 30px;
+}
+
+/* 邀請函圖片 */
+img {
+    width: 400px;
+    max-width: 85vw;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+    animation: appear 2s ease-out;
+}
+
+/* 邀請函登場動畫 */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* A6 邀請函封面 */
+.card {
+    width: 600px;
+    max-width: 85vw;
+    aspect-ratio: 148 / 105;
+
+    background-image: url("images/邀請卡封面.png");
+    background-size: 100% 200%;
+    background-position: center bottom;
+
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+    animation: appear 2s ease-out;
+}
+
+/* 星空背景圖層 */
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body {
+    isolation: isolate;
+}
+
+/* 單顆星星的樣式 */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #b8d8ff;
+    animation: twinkle ease-in-out infinite alternate;
+}
+
+/* 星星閃爍動畫 */
+@keyframes twinkle {
+    from {
+        opacity: 0.1;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+h1, p, .card {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== 3D 立體邀請函 ===== */
+
+/* 卡片的立體空間 */
+.card-scene {
+    width: 600px;
+    max-width: 85vw;
+    position: relative;
+    perspective: 1800px;
+    z-index: 1;
+    animation: appear 2s ease-out;
+}
+
+/* 卡片本體 */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 148 / 105;
+    background: none;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    animation: none;
+
+    margin-top: 0;
+    transition: margin-top 1.2s ease;
+}
+
+/* 展開時預留上半部空間 */
+.card.open {
+    margin-top: 70.9459%;
+}
+
+/* 所有卡片頁面的共同設定 */
+.inside-bottom,
+.cover-front,
+.cover-inner {
+    position: absolute;
+    inset: 0;
+    background-size: 100% 200%;
+    background-repeat: no-repeat;
+    backface-visibility: hidden;
+}
+
+/* 內頁下半部 */
+.inside-bottom {
+    background-image: url("images/邀請卡內文v3.png");
+    background-position: center bottom;
+}
+
+/* 可翻動的封面 */
+.cover {
+    position: absolute;
+    inset: 0;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg);
+
+    transition: transform 1.2s ease;
+}
+
+/* 封面正面 */
+.cover-front {
+    background-image: url("images/邀請卡封面.png");
+    background-position: center bottom;
+}
+
+/* 封面的內側 */
+.cover-inner {
+    background-image: url("images/邀請卡內文v3.png");
+    background-position: center top;
+    transform: rotateX(180deg);
+}
+
+/* 開啟動畫 */
+.card.open .cover {
+    transform: rotateX(180deg);
+}
+
+/* 下方操作提示 */
+#hint {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #b9c9dd;
+    margin: 25px 0;
+    animation: breathe 3s infinite alternate;
+}
+
+/* 呼吸動畫 */
+@keyframes breathe {
+    from {
+        opacity: 0.4;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 避免展開後超出網頁 */
+body {
+    box-sizing: border-box;
+    padding: 30px 0;
+}
+
+/* ===== 滾動觸發顯影動畫 ===== */
+
+/* 內頁初始狀態 */
+.cover-inner,
+.inside-bottom {
+    filter: brightness(0.4) blur(4px);
+    transition: filter 1.5s ease;
+}
+
+/* 進入視野後逐漸清晰 */
+.card.open .cover-inner.revealed,
+.card.open .inside-bottom.revealed {
+    filter: brightness(1) blur(0);
+}
+
+/* 無障礙設定 */
+@media (prefers-reduced-motion: reduce) {
+    .cover-inner,
+    .inside-bottom {
+        transition: none;
+        filter: none;
+    }
+}
+
+/* ===== 上半部消隱動畫 ===== */
+
+.card.open .cover-inner.revealed.faded {
+    opacity: 0.15;
+    filter: brightness(0.4) blur(3px);
+}
+
+/* 設定消隱與恢復的過渡時間 */
+.cover-inner {
+    transition:
+        filter 1.5s ease,
+        opacity 1.2s ease;
+}
+
+/* ===== 下半頁消隱動畫 ===== */
+
+.card.open .inside-bottom.revealed.faded {
+    opacity: 0.15;
+    filter: brightness(0.4) blur(3px);
+}
+
+.inside-bottom {
+    transition:
+        filter 1.5s ease,
+        opacity 1.2s ease;
+}
+
+
+/* ===== 消隱質感微調 ===== */
+
+/* 下半頁首次展開 */
+.inside-bottom {
+    opacity: 0.12;
+    filter: brightness(0.8) blur(5px);
+}
+
+/* 下半頁正常閱讀 */
+.card.open .inside-bottom.revealed {
+    opacity: 1;
+    filter: brightness(1) blur(0);
+}
+
+/* 下半頁再次消隱 */
+.card.open .inside-bottom.revealed.faded {
+    opacity: 0.12;
+    filter: brightness(0.8) blur(5px);
+}
+
+/* 展開時移除卡片本體陰影 */
+.card.open {
+    box-shadow: none;
+}
+
+/* ===== 邀請卡封底翻轉動畫 ===== */
+
+
+/* 封底圖稿 */
+.card-back {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("images/邀請卡封面.png");
+    background-size: 100% 200%;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    backface-visibility: hidden;
+    transform: rotateY(180deg) rotateZ(180deg);
+
+    visibility: hidden;
+}
+
+/* 翻面時顯示封底 */
+.card.flipped .card-back {
+    visibility: visible;
+}
+
+/* 翻面時隱藏其他頁面 */
+.card.flipped .cover,
+.card.flipped .inside-bottom {
+    visibility: hidden;
+}
+
+/* 加入左右翻轉的過渡動畫 */
+.card {
+    transition:
+        margin-top 1.2s ease,
+        transform 1.2s ease;
+}
+
+/* 翻面狀態 */
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* 翻面按鈕 */
+#flip-button {
+    position: relative;
+    z-index: 1;
+
+    background: transparent;
+    border: 1px solid rgba(185, 201, 221, 0.5);
+    border-radius: 30px;
+
+    padding: 10px 24px;
+    color: #b9c9dd;
+
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+/* 滑鼠移到按鈕上 */
+#flip-button:hover {
+    background: rgba(185, 201, 221, 0.12);
+    box-shadow: 0 0 15px rgba(185, 201, 221, 0.2);
+    color: white;
+}
+
+/* 展開內頁時隱藏翻面按鈕 */
+#flip-button[hidden] {
+    display: none;
+}
+
+
+/* ===== 封底消隱轉場動畫 ===== */
+
+/* 保留原本的閱讀位置 */
+.card.ending {
+    margin-top: 70.9459%;
+    box-shadow: none;
+}
+
+/* 上半頁維持消隱 */
+.card.ending .cover-inner {
+    opacity: 0.15;
+    filter: brightness(0.4) blur(3px);
+}
+
+/* 封面消隱過渡 */
+.card.ending .cover-front {
+    transition:
+        opacity 0.8s ease,
+        filter 0.8s ease;
+}
+
+/* 封面逐漸消隱 */
+.card.ending.dissolve .cover-front {
+    opacity: 0;
+    filter: blur(6px);
+}
+
+/* 下半頁消隱 */
+.card.ending.dissolve .inside-bottom {
+    opacity: 0;
+    filter: blur(6px);
+}
+
+
+/* 封底初始狀態：完全隱藏 */
+.card.ending .card-back {
+    visibility: hidden;
+    transform: rotateZ(180deg);
+    opacity: 0;
+    filter: blur(6px);
+
+    transition:
+        opacity 1.4s ease,
+        filter 1.4s ease,
+        visibility 0s linear 1.4s;
+}
+
+/* 封面消隱完成後，封底才浮現 */
+.card.ending.show-ending .card-back {
+    visibility: visible;
+    opacity: 1;
+    filter: blur(0);
+
+    transition:
+        opacity 1.4s ease,
+        filter 1.4s ease,
+        visibility 0s;
+}
+
+/* 返回封面時的浮現動畫 */
+.card.ending.return-front .cover-front {
+    opacity: 1;
+    filter: blur(0);
+}
+
+
+/* 返回封面時，取消位置過渡動畫 */
+.card.resetting {
+    transition: none;
+}
+
+/* 重設位置期間隱藏封面 */
+.card.resetting .cover-front {
+    opacity: 0;
+    transition: none;
+}
+
+/* 封面重新浮現 */
+.card.reappear .cover-front {
+    opacity: 1;
+    filter: blur(0);
+
+    transition:
+        opacity 1.4s ease,
+        filter 1.4s ease;
+}
+
+
+/* ===== 電子邀請函片尾 ===== */
+
+#epilogue {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+    padding-bottom: 30px;
+
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#epilogue[hidden] {
+    display: none;
+}
+
+#epilogue.visible {
+    opacity: 1;
+}
+
+/* ===== 垂直微光 ===== */
+
+.ending-light {
+    position: relative;
+    width: 1px;
+    height: 65px;
+    margin: 0 auto 25px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(210, 228, 255, 0.8),
+        transparent
+    );
+
+    transform: scaleY(0);
+    opacity: 0;
+
+    transition:
+        transform 1.8s ease,
+        opacity 1.8s ease;
+}
+
+#epilogue.visible .ending-light {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+/* 微光中央的四芒星 */
+
+.ending-light span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    color: #dceaff;
+    font-size: 15px;
+    text-shadow: 0 0 15px #b8d8ff;
+}
+
+/* ===== 英文片尾標題 ===== */
+
+#epilogue .ending-title {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #b9c9dd;
+    margin: 0 0 25px;
+
+    opacity: 0;
+    transition: opacity 1.5s ease 0.8s;
+}
+
+#epilogue.visible .ending-title {
+    opacity: 1;
+}
+
+/* ===== 社群圖示 ===== */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 45px;
+
+    opacity: 0;
+    transition: opacity 1.5s ease 1.4s;
+}
+
+#epilogue.visible .social-links {
+    opacity: 1;
+}
+
+.social-item {
+    width: 120px;
+}
+
+.social-item a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    color: #b9c9dd;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    transition: color 0.4s ease;
+}
+
+.social-item a svg {
+    width: 25px;
+    height: 25px;
+
+    transition:
+        filter 0.4s ease,
+        transform 0.4s ease;
+}
+
+.social-item a:hover {
+    color: white;
+}
+
+.social-item a:hover svg {
+    filter: drop-shadow(0 0 8px #b8d8ff);
+    transform: translateY(-3px);
+}
+
+
+/* ===== 星空逐漸柔化 ===== */
+
+#stars {
+    transition: opacity 3s ease;
+}
+
+body.ending-mood #stars {
+    opacity: 0.3;
+}
+
+/* ===== 片尾期間隱藏原有提示文字 ===== */
+
+body.ending-mood #hint {
+    visibility: hidden;
+}
+
+/* ===== 返回封面按鈕的位置 ===== */
+
+#flip-button {
+    order: 2;
+}
+
+#epilogue {
+    order: 1;
+}
+
+body.ending-mood #flip-button {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+}
+
+body.ending-mood.ending-ready #flip-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* ===== 片尾微光質感優化 ===== */
+
+.ending-light {
+    height: 100px;
+    margin-bottom: 30px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(185, 210, 240, 0.2) 25%,
+        rgba(225, 238, 255, 0.9) 50%,
+        rgba(185, 210, 240, 0.2) 75%,
+        transparent 100%
+    );
+}
+
+/* 星光周圍的柔和光暈 */
+
+.ending-light::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 80px;
+    height: 80px;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(220, 234, 255, 0.35) 0%,
+        rgba(184, 216, 255, 0.1) 35%,
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+/* 四芒星的發光核心 */
+
+.ending-light span {
+    font-size: 20px;
+    color: #edf5ff;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #b8d8ff,
+        0 0 25px #91b8ec;
+}
+
+/* 微光緩慢呼吸 */
+
+#epilogue.visible .ending-light {
+    animation: endingBreath 4s ease-in-out
+               1.8s infinite;
+}
+
+@keyframes endingBreath {
+    0%, 100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #epilogue.visible .ending-light {
+        animation: none;
+    }
+}
+
+
+/* ===== 社群連結互動提示 ===== */
+
+.social-item a span {
+    position: relative;
+    padding-bottom: 5px;
+
+    border-bottom: 1px solid
+        rgba(185, 201, 221, 0.3);
+
+    transition: border-color 0.4s ease;
+}
+
+/* 外部連結箭頭 */
+
+.social-item a span::after {
+    content: " ↗";
+    font-size: 10px;
+    opacity: 0.65;
+
+    transition: opacity 0.4s ease;
+}
+
+/* 滑鼠移入時，底線亮起 */
+
+.social-item a:hover span,
+.social-item a:focus-visible span {
+    border-color: rgba(220, 234, 255, 0.9);
+}
+
+.social-item a:hover span::after,
+.social-item a:focus-visible span::after {
+    opacity: 1;
+}
+
+/* 手機點擊回饋 */
+
+.social-item a:active {
+    color: white;
+}
+
+.social-item a:active svg {
+    filter: drop-shadow(0 0 10px #b8d8ff);
+}
+
+
+/* ===== 微光柔和顯影修正 ===== */
+
+.ending-light {
+    transform: none;
+    opacity: 0;
+    filter: blur(6px);
+
+    transition:
+        opacity 2.8s ease,
+        filter 2.8s ease;
+}
+
+/* 微光緩緩浮現 */
+
+#epilogue.visible .ending-light {
+    transform: none;
+    opacity: 1;
+    filter: blur(0);
+    animation: none;
+}
+
+/* 四芒星初始狀態 */
+
+.ending-light span {
+    opacity: 0;
+    filter: blur(5px);
+}
+
+/* 星光浮現後才開始呼吸 */
+
+#epilogue.visible .ending-light span {
+    animation:
+        starReveal 2.4s ease forwards,
+        starBreath 4s ease-in-out 2.8s infinite;
+}
+
+@keyframes starReveal {
+    from {
+        opacity: 0;
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes starBreath {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #epilogue.visible .ending-light span {
+        animation: none;
+        opacity: 1;
+        filter: none;
+    }
+}
+
+
+/* ===== 社群名稱置中修正 ===== */
+
+.social-item a span {
+    position: relative;
+    text-align: center;
+}
+
+/* 箭頭獨立定位，不占用文字寬度 */
+
+.social-item a span::after {
+    content: "↗";
+
+    position: absolute;
+    left: calc(100% + 6px);
+    top: 50%;
+
+    transform: translateY(-60%);
+
+    font-size: 10px;
+    opacity: 0.65;
+}
+
+
+/* ===== 電子邀請函前導標題 ===== */
+
+.invitation-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: #9bafc7;
+
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.invitation-label + h1 {
+    margin-top: 0;
+}
+
+
+/* ===== 轉場期間隱藏返回按鈕 ===== */
+
+#flip-button:disabled {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.ending-mood.ending-ready #flip-button:not(:disabled) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* ===== 片尾返回封面的消隱 ===== */
+
+.card-scene,
+#epilogue,
+#flip-button,
+#hint {
+    transition-property: opacity;
+}
+
+body.returning-home .card-scene,
+body.returning-home #epilogue,
+body.returning-home #flip-button,
+body.returning-home #hint {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.9s ease;
+}
