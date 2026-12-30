@@ -1,0 +1,32 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+    <defs>
+        <radialGradient id="glow">
+            <stop offset="0%" stop-color="#dceaff"
+                  stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#b8d8ff"
+                  stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+
+    <!-- 深藍色背景 -->
+    <rect width="64" height="64"
+          rx="12" fill="#101c2c"/>
+
+    <!-- 柔和光暈 -->
+    <circle cx="32" cy="32" r="30"
+            fill="url(#glow)"/>
+
+    <!-- 四芒星 -->
+    <path d="
+        M32 5
+        Q34 30 55 32
+        Q34 34 32 59
+        Q30 34 9 32
+        Q30 30 32 5
+        Z"
+        fill="#edf5ff"/>
+
+</svg>
