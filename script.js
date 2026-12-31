@@ -519,8 +519,7 @@ leaveStarlight.addEventListener("click", () => {
 
     leaveStarlight.disabled = true;
 
-    // 在星空畫面遮蔽下，執行原本的返回封面動畫
-
+    // 執行返回封面動畫
     document.getElementById("flip-button").click();
 
     setTimeout(() => {
@@ -528,12 +527,32 @@ leaveStarlight.addEventListener("click", () => {
         document.body.classList.remove("starlight-active");
 
         // 星空畫面緩緩消隱
-
         starlightPage.classList.remove("visible");
 
         setTimeout(() => {
 
             starlightPage.hidden = true;
+
+            // 重置本次體驗狀態
+            hasLitStarlight = false;
+            lightStar.disabled = false;
+
+            // 恢復星空原始外觀
+            starlightPage.classList.remove("lit");
+
+            starlightSky.querySelectorAll(".starlight-dot")
+                .forEach(dot => {
+                    dot.classList.remove("illuminated");
+                });
+
+            // 恢復初始文字
+            starlightTitle.textContent =
+                "出發之前，想向你借一束光。";
+
+            starlightMessage.textContent =
+                "輕觸星星，為即將走向未知的我們送上一份祝福。";
+
+            starlightPage.classList.remove("changing-text");
 
             leaveStarlight.disabled = false;
 
@@ -542,7 +561,6 @@ leaveStarlight.addEventListener("click", () => {
     }, 1000);
 
 });
-
 
 // ===== 生成個人星空 =====
 
