@@ -94,6 +94,8 @@ const pageObserver = new IntersectionObserver(
 
 // 開合時重新設定顯影動畫
 let revealTimer;
+// 記錄邀請函開啟時的捲動位置
+let openingScrollY = 0;
 
 function prepareReveal() {
 
@@ -105,6 +107,7 @@ function prepareReveal() {
     });
 
     if (invitation.classList.contains("open")) {
+        openingScrollY = window.scrollY;
 
         // 等待立體開合完成
         revealTimer = setTimeout(() => {
@@ -139,6 +142,41 @@ function updateReadingFocus() {
         lowerPage.classList.remove("faded");
         return;
     }
+
+
+// ===== 手機版閱讀焦點判定 =====
+if (window.matchMedia("(max-width: 1200px) and (pointer: coarse)").matches) {
+
+    // 計算開啟後向下滑動的距離
+    const scrollDistance =
+        window.scrollY - openingScrollY;
+
+    if (
+        scrollDistance >= 120 &&
+        lowerPage.classList.contains("revealed")
+    ) {
+
+        // 閱讀下半頁
+        upperPage.classList.add("faded");
+        lowerPage.classList.remove("faded");
+
+    } else if (scrollDistance < 60) {
+
+        // 閱讀上半頁
+        upperPage.classList.remove("faded");
+        lowerPage.classList.add("faded");
+
+    } else {
+
+        // 上下頁閱讀過渡
+        upperPage.classList.remove("faded");
+        lowerPage.classList.remove("faded");
+
+    }
+
+    return;
+}
+
 
     const rect = lowerPage.getBoundingClientRect();
 
@@ -303,14 +341,23 @@ if (invitation.classList.contains("show-ending")) {
     // 第三階段：封面消失後，封底浮現
     setTimeout(() => {
 
-        invitation.classList.add("show-ending");
+    // 手機版回到統一的閱讀起點
+    if (window.innerWidth <= 768) {
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+    }
 
-        hint.textContent =
-            "✧ 踏著光的軌跡，走向未知 ✧";
+    invitation.classList.add("show-ending");
 
-        flipButton.textContent = "↻　返回封面";
+    hint.textContent =
+        "✧ 踏著光的軌跡，走向未知 ✧";
 
-    }, 1600);
+    flipButton.textContent = "↻　返回封面";
+
+}, 1600);
+
 
     // 第四階段：動畫完成
     setTimeout(() => {

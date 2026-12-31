@@ -875,3 +875,82 @@ body.returning-home #hint {
     pointer-events: none;
     transition: opacity 0.9s ease;
 }
+
+
+/* ===== 手機版統一視覺基準 ===== */
+
+@media (max-width: 1200px) and (pointer: coarse) {
+
+    /* 統一各階段的起始位置 */
+    body {
+        justify-content: flex-start;
+        padding-top: 12svh;
+        padding-bottom: 40px;
+    }
+
+    /* 內頁及封底保留滑動空間 */
+    body:has(.card.open),
+    body:has(.card.ending) {
+        min-height: calc(100dvh + 180px);
+    }
+
+    /* 封底浮現時收回上半頁的預留空間 */
+    .card.ending.show-ending {
+        margin-top: 0;
+    }
+
+}
+
+
+/* ===== 網頁設計與開發署名 ===== */
+
+#developer-credit {
+    display: none;
+    position: relative;
+    z-index: 1;
+    order: 3;
+
+    width: 90%;
+    margin: 45px auto 10px;
+    text-align: center;
+
+    opacity: 0;
+}
+
+#developer-credit p {
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    color: #9bafc7;
+    margin: 5px 0;
+}
+
+#developer-credit p:last-child {
+    font-size: 9px;
+    opacity: 0.65;
+}
+
+/* 片尾完成後，署名緩緩浮現 */
+
+body.ending-mood.ending-ready #developer-credit {
+    display: block;
+    animation: creditReveal 2s ease forwards;
+}
+
+@keyframes creditReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0.8;
+    }
+}
+
+/* 返回封面時同步消隱 */
+
+body.ending-mood.ending-ready.returning-home #developer-credit {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
