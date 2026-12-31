@@ -954,3 +954,465 @@ body.ending-mood.ending-ready.returning-home #developer-credit {
     opacity: 0;
     transition: opacity 0.9s ease;
 }
+
+
+/* ===== 互動星空入口 ===== */
+
+#enter-starlight {
+    display: none;
+    position: relative;
+    z-index: 1;
+    order: 2;
+
+    margin: 15px auto 25px;
+    padding: 13px 26px;
+
+    background: transparent;
+    border: 1px solid rgba(185, 201, 221, 0.4);
+    border-radius: 30px;
+
+    color: #dceaff;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: background 0.5s, box-shadow 0.5s;
+}
+
+body.ending-mood.ending-ready #enter-starlight:not([hidden]) {
+    display: block;
+    animation: creditReveal 2s ease forwards;
+}
+
+#enter-starlight:hover {
+    background: rgba(185, 201, 221, 0.08);
+    box-shadow: 0 0 25px rgba(185, 201, 221, 0.2);
+}
+
+/* ===== 獨立星空頁面 ===== */
+
+#starlight-page {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding: 50px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow-y: auto;
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        #15283f 0%,
+        #091523 50%,
+        #030912 100%
+    );
+
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+#starlight-page[hidden] {
+    display: none;
+}
+
+#starlight-page.visible {
+    opacity: 1;
+}
+
+body.starlight-active {
+    overflow: hidden;
+}
+
+/* ===== 星空背景容器 ===== */
+
+#starlight-sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* 讓文字及按鈕位於星空上方 */
+
+#starlight-page > :not(#starlight-sky) {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+/* ===== 頁面標題 ===== */
+
+.starlight-label {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #9bafc7;
+    margin: 0 0 45px;
+}
+
+/* ===== 中央四芒星 ===== */
+
+#light-star {
+    width: 130px;
+    height: 130px;
+
+    background: transparent;
+    border: none;
+
+    font-size: 85px;
+    line-height: 1;
+    color: #e2edff;
+
+    cursor: pointer;
+
+    text-shadow:
+        0 0 20px rgba(185, 215, 255, 0.7),
+        0 0 60px rgba(185, 215, 255, 0.3);
+
+    animation: starlightBreath 4s ease-in-out infinite;
+}
+
+@keyframes starlightBreath {
+    0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+/* ===== 星空主文案 ===== */
+
+#starlight-title {
+    font-size: clamp(19px, 4vw, 28px);
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #e2edff;
+
+    margin: 35px 0 15px;
+}
+
+#starlight-message {
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    color: #9bafc7;
+
+    margin: 0;
+}
+
+/* ===== 點亮計數器 ===== */
+
+.starlight-counter {
+    margin-top: 50px;
+}
+
+#light-count {
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: #dceaff;
+    font-variant-numeric: tabular-nums;
+}
+
+.starlight-counter p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #9bafc7;
+    margin: 10px 0;
+}
+
+/* ===== 返回邀請函按鈕 ===== */
+
+#leave-starlight {
+    margin-top: 45px;
+    padding: 10px 20px;
+
+    background: transparent;
+    border: 1px solid rgba(185, 201, 221, 0.3);
+    border-radius: 30px;
+
+    color: #9bafc7;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+}
+
+/* ===== 小螢幕適配 ===== */
+
+@media (max-width: 600px), (max-height: 750px) {
+    #starlight-page {
+        justify-content: flex-start;
+        padding-top: 8svh;
+    }
+
+    .starlight-label {
+        margin-bottom: 25px;
+    }
+
+    #starlight-title {
+        margin-top: 20px;
+    }
+
+    .starlight-counter {
+        margin-top: 30px;
+    }
+
+    #leave-starlight {
+        margin-top: 30px;
+    }
+}
+
+/* ===== 片尾按鈕排列順序 ===== */
+
+#enter-starlight {
+    order: 2;
+    margin: 15px auto 10px;
+}
+
+#flip-button {
+    order: 3;
+}
+
+#developer-credit {
+    order: 4;
+}
+
+
+/* ===== 星空中的微光 ===== */
+
+.starlight-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: #e2edff;
+
+    opacity: 0.12;
+
+    transition:
+        opacity 1.8s ease,
+        box-shadow 1.8s ease;
+}
+
+/* 星星被點亮 */
+
+.starlight-dot.illuminated {
+    opacity: var(--brightness);
+
+    box-shadow:
+        0 0 5px #c5dfff,
+        0 0 12px rgba(185, 215, 255, 0.5);
+
+    animation: starlightTwinkle
+        var(--duration) ease-in-out infinite alternate;
+
+    animation-delay: var(--twinkle-delay);
+}
+
+@keyframes starlightTwinkle {
+    from {
+        opacity: calc(var(--brightness) * 0.4);
+    }
+
+    to {
+        opacity: var(--brightness);
+    }
+}
+
+/* ===== 中央星光擴散 ===== */
+
+#light-star::before {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(185, 215, 255, 0.35),
+        transparent 70%
+    );
+
+    transform: translate(-50%, -50%) scale(0.5);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        transform 2.5s ease,
+        opacity 2s ease;
+}
+
+#starlight-page.lit #light-star::before {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 1;
+}
+
+#starlight-page.lit #light-star {
+    color: #ffffff;
+
+    text-shadow:
+        0 0 25px #ffffff,
+        0 0 60px #b9d7ff,
+        0 0 100px #8bbcff;
+}
+
+#light-star:disabled {
+    cursor: default;
+}
+
+/* ===== 點亮後的文字轉場 ===== */
+
+#starlight-title,
+#starlight-message {
+    transition:
+        opacity 0.7s ease,
+        filter 0.7s ease;
+}
+
+#starlight-page.changing-text #starlight-title,
+#starlight-page.changing-text #starlight-message {
+    opacity: 0;
+    filter: blur(4px);
+}
+
+/* 展覽地圖與行事曆 */
+
+.exhibition-tools {
+    width: 100%;
+    max-width: 600px;
+    margin: 36px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    text-align: center;
+}
+
+.exhibition-city {
+    color: #a9bacd;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.exhibition-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.exhibition-actions button {
+    padding: 10px 18px;
+    border: 1px solid rgba(210, 228, 255, 0.25);
+    border-radius: 30px;
+    background: transparent;
+    color: #c5d3e5;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.exhibition-actions button:hover {
+    background: rgba(210, 228, 255, 0.08);
+    border-color: rgba(210, 228, 255, 0.65);
+    box-shadow: 0 0 18px rgba(180, 210, 255, 0.12);
+}
+
+/* 展覽功能區顯示控制 */
+
+.exhibition-tools {
+    display: none;
+    opacity: 0;
+}
+
+body:has(.card.open .inside-bottom.revealed)
+.exhibition-tools {
+    display: flex;
+    animation: exhibitionToolsReveal 1.5s ease forwards;
+}
+
+@keyframes exhibitionToolsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 行事曆展開選單 ===== */
+
+.calendar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 220px;
+    max-width: 90%;
+    margin: 0 auto;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transform: translateY(-8px);
+
+    transition:
+        max-height 0.6s ease,
+        opacity 0.5s ease,
+        transform 0.5s ease,
+        margin 0.5s ease,
+        visibility 0.5s;
+}
+
+.calendar-menu.active {
+    max-height: 150px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    margin: 18px auto 0;
+}
+
+.calendar-menu button {
+    padding: 12px 16px;
+    background: rgba(210, 228, 255, 0.03);
+    border: 1px solid rgba(210, 228, 255, 0.15);
+    border-radius: 8px;
+
+    color: #c5d3e5;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.calendar-menu button:hover {
+    background: rgba(210, 228, 255, 0.1);
+    border-color: rgba(210, 228, 255, 0.5);
+}

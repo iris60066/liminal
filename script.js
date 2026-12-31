@@ -462,3 +462,405 @@ epilogueObserver.observe(invitation, {
     attributes: true,
     attributeFilter: ["class"]
 });
+
+
+// ===== 互動星空頁面控制 =====
+
+const enterStarlight = document.getElementById("enter-starlight");
+const leaveStarlight = document.getElementById("leave-starlight");
+const starlightPage = document.getElementById("starlight-page");
+
+// 根據片尾狀態顯示星空入口
+
+function updateStarlightEntry() {
+    enterStarlight.hidden =
+        !document.body.classList.contains("ending-ready") ||
+        document.body.classList.contains("returning-home");
+}
+
+const starlightEntryObserver = new MutationObserver(
+    updateStarlightEntry
+);
+
+starlightEntryObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"]
+});
+
+updateStarlightEntry();
+
+// 進入星空頁面
+
+enterStarlight.addEventListener("click", () => {
+
+    starlightPage.hidden = false;
+
+    document.body.classList.add("starlight-active");
+
+    starlightPage.scrollTop = 0;
+
+    // 讀取雲端累計點亮次數
+    refreshLightCount();
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            starlightPage.classList.add("visible");
+        });
+    });
+
+});
+
+// 返回原本的邀請函
+
+
+// ===== 從星空返回封面 =====
+
+leaveStarlight.addEventListener("click", () => {
+
+    leaveStarlight.disabled = true;
+
+    // 在星空畫面遮蔽下，執行原本的返回封面動畫
+
+    document.getElementById("flip-button").click();
+
+    setTimeout(() => {
+
+        document.body.classList.remove("starlight-active");
+
+        // 星空畫面緩緩消隱
+
+        starlightPage.classList.remove("visible");
+
+        setTimeout(() => {
+
+            starlightPage.hidden = true;
+
+            leaveStarlight.disabled = false;
+
+        }, 1200);
+
+    }, 1000);
+
+});
+
+
+// ===== 生成個人星空 =====
+
+const starlightSky = document.getElementById("starlight-sky");
+const lightStar = document.getElementById("light-star");
+const lightCount = document.getElementById("light-count");
+const starlightTitle = document.getElementById("starlight-title");
+const starlightMessage = document.getElementById("starlight-message");
+
+const starAmount = 180;
+
+let hasLitStarlight = false;
+
+// 隨機生成星星的位置、大小及亮度
+
+for (let i = 0; i < starAmount; i++) {
+
+    const dot = document.createElement("span");
+
+    dot.className = "starlight-dot";
+
+    const x = Math.random() * 100;
+    const y = Math.random() * 100;
+    const size = 0.6 + Math.random() * 2;
+
+    dot.style.left = `${x}%`;
+    dot.style.top = `${y}%`;
+
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+
+    dot.style.setProperty(
+        "--brightness",
+        0.35 + Math.random() * 0.65
+    );
+
+    dot.style.setProperty(
+        "--duration",
+        `${2 + Math.random() * 5}s`
+    );
+
+    dot.style.setProperty(
+        "--twinkle-delay",
+        `${1.8 + Math.random() * 3}s`
+    );
+
+    starlightSky.appendChild(dot);
+
+}
+
+// ===== 點亮星空 =====
+
+lightStar.addEventListener("click", () => {
+
+    // 避免同一次瀏覽中重複點亮
+
+    if (hasLitStarlight) return;
+
+    hasLitStarlight = true;
+
+    lightStar.disabled = true;
+
+    starlightPage.classList.add("lit");
+
+    const dots = starlightSky.querySelectorAll(".starlight-dot");
+
+    const center = lightStar.getBoundingClientRect();
+
+    const centerX = center.left + center.width / 2;
+    const centerY = center.top + center.height / 2;
+
+    // 根據星星與中央四芒星的距離，
+    // 依序點亮，形成向外擴散的效果
+
+    dots.forEach(dot => {
+
+        const rect = dot.getBoundingClientRect();
+
+        const distance = Math.hypot(
+            rect.left - centerX,
+            rect.top - centerY
+        );
+
+        const delay = distance * 1.6;
+
+        setTimeout(() => {
+            dot.classList.add("illuminated");
+        }, delay);
+
+    });
+
+    // 主文案淡出
+
+    setTimeout(() => {
+
+        starlightPage.classList.add("changing-text");
+
+    }, 800);
+
+    // 更換文案並重新浮現
+
+    setTimeout(() => {
+
+        starlightTitle.textContent =
+            "很高興，這段旅程有你。";
+
+        starlightMessage.textContent =
+            "願我們帶著彼此的微光，走向各自理想的模樣。";
+
+        starlightPage.classList.remove("changing-text");
+
+    }, 1500);
+
+    // 更新雲端累計點亮次數
+    setTimeout(() => {
+
+    recordStarlight();
+
+}, 2200);
+
+});
+
+
+// ===== 雲端星空計數 =====
+
+const starlightStorageKey = "liminal-starlight-lit";
+
+// 讀取目前的累計點亮次數
+
+async function refreshLightCount() {
+
+    try {
+
+        const count = await window.readLightCount();
+
+        lightCount.textContent =
+            count.toLocaleString("en-US");
+
+    } catch (error) {
+
+        console.warn("暫時無法讀取星空計數", error);
+
+        lightCount.textContent = "—";
+
+    }
+
+}
+
+// 記錄本次點亮
+
+async function recordStarlight() {
+
+    try {
+
+        // 確認這個瀏覽器是否已經點亮過
+
+        if (localStorage.getItem(starlightStorageKey) === "true") {
+
+            await refreshLightCount();
+
+            return;
+
+        }
+
+        // 將雲端計數增加 1
+
+        await window.addLightCount();
+
+        // 成功寫入後，記住點亮紀錄
+
+        localStorage.setItem(starlightStorageKey, "true");
+
+        // 更新畫面上的累計數字
+
+        await refreshLightCount();
+
+    } catch (error) {
+
+        console.warn("暫時無法記錄點亮次數", error);
+
+        lightCount.textContent = "—";
+
+    }
+
+}
+
+// ===== 展覽地圖功能 =====
+
+document.getElementById("taipei-map").addEventListener("click", () => {
+    window.open(
+        "https://maps.app.goo.gl/cqzfLc4gufHhT7jf7",
+        "_blank",
+        "noopener,noreferrer"
+    );
+});
+
+document.getElementById("chiayi-map").addEventListener("click", () => {
+    window.open(
+        "https://maps.app.goo.gl/1azcMPCMDiEqMyT36",
+        "_blank",
+        "noopener,noreferrer"
+    );
+});
+
+// ===== 行事曆選單展開功能 =====
+
+const calendarCities = ["taipei", "chiayi"];
+
+function closeCalendarMenus() {
+    calendarCities.forEach(city => {
+        document.getElementById(
+            city + "-calendar-menu"
+        ).classList.remove("active");
+
+        const button = document.getElementById(
+            city + "-calendar"
+        );
+
+        button.textContent = "＋ 加入行事曆";
+        button.setAttribute("aria-expanded", "false");
+    });
+}
+
+calendarCities.forEach(city => {
+    const button = document.getElementById(
+        city + "-calendar"
+    );
+
+    const menu = document.getElementById(
+        city + "-calendar-menu"
+    );
+
+    button.addEventListener("click", () => {
+        const wasOpen = menu.classList.contains("active");
+
+        closeCalendarMenus();
+
+        if (!wasOpen) {
+            menu.classList.add("active");
+            button.textContent = "− 加入行事曆";
+            button.setAttribute("aria-expanded", "true");
+        }
+    });
+});
+
+document.getElementById("flip-button")
+    .addEventListener("click", closeCalendarMenus);
+
+document.getElementById("invitation")
+    .addEventListener("click", closeCalendarMenus);
+
+// ===== 展覽行事曆資料 =====
+
+const exhibitionEvents = {
+    taipei: {
+        title: "LIMINAL 畢業設計成果展｜臺北展",
+        start: "20270528",
+        end: "20270601",
+        location: "臺北松山文創園區二號倉庫，臺北市信義區光復南路133號"
+    },
+
+    chiayi: {
+        title: "LIMINAL 畢業設計成果展｜嘉義展",
+        start: "20270605",
+        end: "20270607",
+        location: "嘉義中埔穀倉園區耕食堂 AB，嘉義縣中埔鄉金蘭村14鄰頂山門36號"
+    }
+};
+
+const exhibitionDescription =
+    "國立嘉義大學景觀學系第18屆畢業設計成果展\n" +
+    "踏著光的軌跡，走向未知。\n\n" +
+    "更多展覽資訊及開放時間，將陸續於 Instagram 公布，歡迎追蹤我們！\n\n" +
+    "Instagram：https://www.instagram.com/ncyula116/\n\n";
+
+// ===== Google 行事曆功能 =====
+
+function openGoogleCalendar(city) {
+    const event = exhibitionEvents[city];
+
+    const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: event.title,
+        dates: event.start + "/" + event.end,
+        details: exhibitionDescription,
+        location: event.location,
+        ctz: "Asia/Taipei"
+    });
+
+    window.open(
+        "https://calendar.google.com/calendar/render?" +
+        params.toString(),
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+calendarCities.forEach(city => {
+    document.getElementById(city + "-google")
+        .addEventListener("click", () => {
+            openGoogleCalendar(city);
+        });
+});
+
+// ===== TimeTree 公開活動功能 =====
+
+const timeTreeLinks = {
+    taipei: "https://timetr.ee/p/ncyula116/3133448690749778378",
+    chiayi: "https://timetr.ee/p/ncyula116/3133455912368188272"
+};
+
+calendarCities.forEach(city => {
+    document.getElementById(city + "-timetree")
+        .addEventListener("click", () => {
+            window.open(
+                timeTreeLinks[city],
+                "_blank",
+                "noopener,noreferrer"
+            );
+        });
+});

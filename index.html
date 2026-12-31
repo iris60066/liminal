@@ -48,6 +48,60 @@
 
 </div>
 
+<!-- 展覽地圖與行事曆 -->
+<div class="exhibition-tools">
+
+    <div class="exhibition-tool-group">
+    <p class="exhibition-city">TAIPEI · 臺北展</p>
+
+    <div class="exhibition-actions">
+        <button id="taipei-map" type="button">
+            查看地圖 ↗
+        </button>
+
+        <button id="taipei-calendar" type="button"
+                aria-expanded="false">
+            ＋ 加入行事曆
+        </button>
+    </div>
+
+    <div class="calendar-menu" id="taipei-calendar-menu">
+        <button id="taipei-google" type="button">
+            Google 行事曆 ↗
+        </button>
+
+        <button id="taipei-timetree" type="button">
+            TimeTree 公開活動 ↗
+        </button>
+    </div>
+</div>
+
+    <div class="exhibition-tool-group">
+    <p class="exhibition-city">CHIAYI · 嘉義展</p>
+
+    <div class="exhibition-actions">
+        <button id="chiayi-map" type="button">
+            查看地圖 ↗
+        </button>
+
+        <button id="chiayi-calendar" type="button"
+                aria-expanded="false">
+            ＋ 加入行事曆
+        </button>
+    </div>
+
+    <div class="calendar-menu" id="chiayi-calendar-menu">
+        <button id="chiayi-google" type="button">
+            Google 行事曆 ↗
+        </button>
+
+        <button id="chiayi-timetree" type="button">
+            TimeTree 公開活動 ↗
+        </button>
+    </div>
+    </div>
+</div>
+
 <p id="hint">✧ 點擊邀請函，開啟旅程 ✧</p>
 <button id="flip-button" hidden>
     ↻ 查看封底
@@ -111,6 +165,45 @@
 
 </section>
 
+
+<!-- 互動星空入口 -->
+<button id="enter-starlight" type="button" hidden>
+    ✧ 為未知，留下一束光
+</button>
+
+<!-- 互動星空頁面 -->
+<section id="starlight-page" hidden>
+
+    <p class="starlight-label">LEAVE A LIGHT</p>
+
+    <div id="starlight-sky"></div>
+
+    <button id="light-star" type="button"
+            aria-label="點亮星光">
+        ✦
+    </button>
+
+    <h2 id="starlight-title">
+        出發之前，想向你借一束光。
+    </h2>
+
+    <p id="starlight-message">
+        輕觸星星，為即將走向未知的我們送上一份祝福。
+    </p>
+
+    <div class="starlight-counter">
+        <span id="light-count">0</span>
+        <p>LIGHTS IN THE SKY</p>
+        <p>已有微光在此匯聚</p>
+    </div>
+
+    <button id="leave-starlight" type="button">
+    ↻ 返回封面
+    </button>
+
+</section>
+
+
     <!-- 網頁設計與開發署名 -->
     <footer id="developer-credit">
         <p>Web Design &amp; Development by Ching-Ting Chang</p>
@@ -119,6 +212,7 @@
 
     <!-- 載入 JavaScript -->
     <script src="script.js"></script>
+    <script type="module" src="firebase.js"></script>
 
 </body>
 </html>
